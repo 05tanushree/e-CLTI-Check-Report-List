@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Variables & Theme Setup
+   ========================================================================== */
+:root {
+    --primary: #3f2b96;
+    --primary-light: #5a44cc;
+    --primary-glow: rgba(63, 43, 150, 0.15);
+    --secondary: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(255, 255, 255, 0.35);
+    --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Base Structure
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Background Animations & Shapes
+   ========================================================================== */
+.login-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1;
+}
+
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.45;
+    animation: floatAnimation 12s infinite alternate ease-in-out;
+}
+
+.shape-1 {
+    width: 350px;
+    height: 350px;
+    background: #4f46e5;
+    top: 15%;
+    left: 20%;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: #d946ef;
+    bottom: 15%;
+    right: 20%;
+    animation-delay: -6s;
+}
+
+@keyframes floatAnimation {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(50px, 40px) scale(1.15);
+    }
+}
+
+/* ==========================================================================
+   Login Container & Card (Glassmorphism)
+   ========================================================================== */
+.login-container {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    animation: fadeInScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 45px 40px;
+    box-shadow: var(--card-shadow);
+}
+
+/* ==========================================================================
+   Card Header
+   ========================================================================== */
+.card-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo-icon-wrapper {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+    border-radius: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.logo-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 22px;
+    opacity: 0.7;
+}
+
+.logo-icon {
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary) 0%, #4338ca 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.brand-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Custom Form Inputs
+   ========================================================================== */
+.form-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.input-group-custom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    font-size: 18px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.form-control-custom {
+    width: 100%;
+    height: 52px;
+    padding: 12px 18px 12px 46px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-control-custom::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* Focus State styling */
+.input-group-custom:focus-within .input-icon {
+    color: var(--primary);
+}
+
+.form-control-custom:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Password Toggle Icon */
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+    background: rgba(63, 43, 150, 0.08);
+}
+
+/* ==========================================================================
+   Custom Checkbox
+   ========================================================================== */
+.form-check-custom {
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.checkbox-custom {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+    margin-right: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.checkbox-custom:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkbox-custom:checked::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #ffffff;
+}
+
+.checkbox-custom:focus {
+    box-shadow: 0 0 0 3px var(--primary-glow);
+    outline: none;
+}
+
+.checkbox-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Submit Button
+   ========================================================================== */
+.btn-login {
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border: none;
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -4px rgba(63, 43, 150, 0.35);
+    transition: var(--transition-smooth);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(63, 43, 150, 0.45);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-spinner {
+    width: 20px;
+    height: 20px;
+    border-width: 3px;
+}
+
+/* ==========================================================================
+   Alerts & Feedback
+   ========================================================================== */
+.alert {
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border: none;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.login-footer p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 576px) {
+    .login-card {
+        padding: 35px 25px;
+        border-radius: 20px;
+    }
+    
+    .brand-title {
+        font-size: 28px;
+    }
+    
+    .bg-shape {
+        opacity: 0.3;
+    }
+}

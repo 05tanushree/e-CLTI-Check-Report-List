@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>e-CLTI Redirecting...</title>
+    <script>
+        const user = localStorage.getItem("currentUser");
+        if (user) {
+            window.location.href = "pages/dashboard.html";
+        } else {
+            window.location.href = "pages/login.html";
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>

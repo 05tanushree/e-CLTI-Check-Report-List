@@ -1,0 +1,172 @@
+/* Page */
+
+.page-title h2{
+    font-size:20px;
+    font-weight:600;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.card-body{
+    padding:18px;
+}
+
+.form-label{
+    margin-bottom:3px;
+}
+
+.row{
+    --bs-gutter-y:10px;
+}
+
+/* Card */
+
+.card{
+
+    border:1px solid #dcdcdc;
+    border-radius:3px;
+    box-shadow:none;
+}
+
+/* Form */
+
+.form-label{
+
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:4px;
+}
+
+.form-control,
+.form-select{
+
+    height:34px;
+    font-size:13px;
+    border-radius:2px;
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    box-shadow:none;
+    border-color:#5b4db3;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-info{
+
+    font-size:13px;
+    padding:5px 18px;
+    min-width:90px;
+
+}
+
+/* Search */
+
+.search-section{
+
+    margin-top:-10px;
+    padding-top:15px;
+    border-top:1px solid #ddd;
+
+}
+
+/* Table */
+
+.table{
+
+    margin-bottom:0;
+}
+
+.table thead th{
+
+    background:#46388f;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    border:none;
+    white-space:nowrap;
+}
+
+.table td{
+
+    padding:10px;
+    font-size:13px;
+
+}
+
+.table th{
+
+    padding:10px;
+
+}
+
+/* Alternate Rows */
+
+.table tbody tr:nth-child(even){
+
+    background:#f3f1ff;
+}
+
+/* Action Buttons */
+
+.action-btn{
+
+    width:32px;
+    height:32px;
+    padding:0;
+    border-radius:2px;
+
+}
+
+/* =============================================
+   MOBILE RESPONSIVE — Equipment Master
+   ============================================= */
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 12px;
+    }
+
+    /* Stack form rows */
+    .row > [class*="col-md-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Buttons full width */
+    .btn-primary,
+    .btn-info {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    /* Search bar full width */
+    #searchInput {
+        width: 100%;
+    }
+
+    /* Table: horizontal scroll */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table thead th,
+    .table td {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Two columns for form fields on small phones */
+    .row > .col-md-3,
+    .row > .col-md-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}

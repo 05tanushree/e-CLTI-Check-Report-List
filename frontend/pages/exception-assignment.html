@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exception Assignment</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/sidebar.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <link rel="stylesheet" href="../css/exception-assignment.css" />
+  </head>
+
+  <body>
+    <div id="sidebar-container"></div>
+
+    <div class="main">
+      <div id="header-container"></div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <h2 class="mb-4">Exception Assignment</h2>
+
+          <div class="card checkpoint-card">
+            <div class="card-body">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-2 col-6">
+                  <label class="form-label">From Date</label>
+                  <input type="date" id="dateFrom" class="form-control" />
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">To Date</label>
+                  <input type="date" id="dateTo" class="form-control" />
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">Shift</label>
+                  <select id="shift" class="form-select">
+                    <option value="">--Select Shift--</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">Plant</label>
+                  <select id="plant" class="form-select">
+                    <option value="">--Select Plant--</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">Department</label>
+                  <select id="department" class="form-select">
+                    <option value="">--Select Department--</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">Equipment</label>
+                  <select id="equipment" class="form-select">
+                    <option value="">--Select Equipment--</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <label class="form-label">Sub Equipment</label>
+                  <select id="subEquipment" class="form-select">
+                    <option value="">--Select Sub Equipment--</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 col-6">
+                  <button id="exportBtn" class="btn btn-outline-purple w-100 mt-4" disabled>
+                    <i class="fa-solid fa-download"></i> Export
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card checkpoint-card table-card mt-4">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table
+                  class="table table-bordered table-hover align-middle mb-0"
+                >
+                  <thead>
+                    <tr>
+                      <th>SL No</th>
+                      <th>Equipment</th>
+                      <th>Observation / Task</th>
+                      <th>Ideal Condition</th>
+                      <th>Parameter Value</th>
+                      <th>Result</th>
+                      <th>Remark</th>
+                      <th>Image</th>
+                      <th>Assign To</th>
+                      <th>Closed</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assignmentTableBody">
+                    <tr>
+                      <td colspan="11" class="text-center text-muted">
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Exception Detail</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3 mb-4">
+              <div class="col-md-3">
+                <strong>Inspection Number:</strong>
+                <span id="modalInspectionNo"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Inspection Date:</strong>
+                <span id="modalInspectionDate"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Plant:</strong> <span id="modalPlant"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Department:</strong> <span id="modalDepartment"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Equipment:</strong> <span id="modalEquipment"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Sub Equipment:</strong>
+                <span id="modalSubEquipment"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>SAP Equipment:</strong>
+                <span id="modalSapEquipment"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>SAP Notification:</strong>
+                <span id="modalSapNotification"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Planner Group:</strong>
+                <span id="modalPlannerGroup"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Plant Code:</strong>
+                <span id="modalPlantCode"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Observation:</strong>
+                <span id="modalObservation"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Ideal Condition:</strong>
+                <span id="modalIdealCondition"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Parameter Value:</strong>
+                <span id="modalParameterValue"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Inspection Result:</strong>
+                <span id="modalResult"></span>
+              </div>
+              <div class="col-md-3">
+                <strong>Exception Status:</strong>
+                <span id="modalExceptionStatus" class="badge bg-secondary"></span>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Operator Remark</label>
+                <textarea
+                  id="modalRemark"
+                  class="form-control"
+                  rows="4"
+                ></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Assigned Operator</label>
+                <select id="modalAssignedTo" class="form-select"></select>
+                <div class="mt-3 form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="modalPostToSap"
+                  />
+                  <label class="form-check-label" for="modalPostToSap"
+                    >Post to SAP</label
+                  >
+                </div>
+                <div class="mt-3 form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="modalClosed"
+                  />
+                  <label class="form-check-label" for="modalClosed"
+                    >Closed</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4" id="modalImage"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" id="saveAssignmentBtn" class="btn btn-purple">
+              <i class="fa-solid fa-user-gear me-1"></i> Assign Operator
+            </button>
+            <button type="button" id="postToSapBtn" class="btn btn-success">
+              <i class="fa-solid fa-paper-plane me-1"></i> POST TO SAP
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+      <div
+        id="liveToast"
+        class="toast align-items-center text-bg-primary border-0"
+        role="alert"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="toastMessage">Message</div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loadingSpinner" class="spinner-overlay d-none">
+      <div class="spinner-border text-light" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/exception-assignment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

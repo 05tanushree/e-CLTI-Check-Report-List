@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check Points</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="../css/checkpoint.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <div class="main">
+
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+
+        <div class="content">
+
+            <div class="container-fluid">
+
+                <!-- Page Title -->
+
+                <div class="page-title mb-3">
+
+                    <h2>Check Points</h2>
+
+                </div>
+
+                <!-- Header Card -->
+
+                <div class="card checkpoint-card">
+
+                    <div class="card-body">
+
+                        <div class="row g-2 align-items-end">
+
+                            <!-- Date -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="date"
+                                    class="form-control">
+
+                            </div>
+
+                            <!-- Shift -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Shift
+                                </label>
+
+                                <select
+                                    id="shift"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Shift
+                                    </option>
+
+                                    <option>A</option>
+                                    <option>B</option>
+                                    <option>C</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Plant -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Plant
+                                </label>
+
+                                <select
+                                    id="plant"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Plant
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Department -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Department
+                                </label>
+
+                                <select
+                                    id="department"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Department
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Equipment -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Equipment
+                                </label>
+
+                                <select
+                                    id="equipment"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Equipment
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Sub Equipment -->
+
+                            <div class="col-md-2 col-6">
+
+                                <label class="form-label">
+                                    Sub Equipment
+                                </label>
+
+                                <select
+                                    id="subEquipment"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Sub Equipment
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Checklist Table -->
+
+                <div class="card mt-4">
+
+                    <div class="card-header">
+
+                        <h5 class="mb-0">
+
+                            Inspection Checklist
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="table-responsive">
+
+                            <table
+                                class="table table-bordered table-hover align-middle">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th width="60">
+
+                                            S.No
+
+                                        </th>
+
+                                        <th>
+
+                                            Observation / Task
+
+                                        </th>
+
+                                        <th width="180">
+
+                                            Ideal Condition
+
+                                        </th>
+
+                                        <th width="220">
+
+                                            Parameter
+
+                                        </th>
+
+                                        <th width="250">
+
+                                            Remark
+
+                                        </th>
+
+                                        <th width="120">
+
+                                            Image
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="checkpointTableBody">
+
+                                    <!-- Dynamic Rows -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="mt-3 text-end">
+                             <button id="saveInspectionBtn" class="btn btn-primary">
+                                 <i class="fa-solid fa-floppy-disk"></i> Submit Checklist
+                             </button>
+                         </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Loading Spinner -->
+
+    <div
+        id="loadingSpinner"
+        class="loading-spinner d-none">
+
+        <div
+            class="spinner-border text-primary"
+            role="status">
+
+        </div>
+
+    </div>
+
+    <!-- Toast -->
+
+    <div
+        class="toast-container position-fixed top-0 end-0 p-3">
+
+        <div
+            id="liveToast"
+            class="toast align-items-center border-0">
+
+            <div class="d-flex">
+
+                <div
+                    class="toast-body"
+                    id="toastMessage">
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close me-2 m-auto"
+                    data-bs-dismiss="toast">
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Common JS -->
+
+    <script src="../js/app.js"></script>
+
+    <!-- Page JS -->
+
+    <script src="../js/checkpoint.js"></script>
+
+</body>
+
+</html>

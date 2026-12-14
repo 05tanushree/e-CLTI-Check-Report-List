@@ -1,0 +1,104 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    overflow-x:hidden;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+.main{
+    flex:1;
+    margin-left:250px;
+    transition:.3s;
+    min-width:0;
+}
+
+.content{
+    padding:25px;
+    margin-top:110px;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+.sidebar.collapsed{
+    width:80px;
+}
+
+.sidebar.collapsed + .main,
+#sidebar-container.collapsed + .main{
+    margin-left:80px;
+}
+
+/* =============================================
+   MOBILE RESPONSIVE — Core Layout
+   ============================================= */
+
+/* Tablet (≤ 992px): reduce sidebar-offset slightly */
+@media (max-width: 992px) {
+    .main {
+        margin-left: 250px;
+    }
+}
+
+/* Mobile (≤ 768px): sidebar slides off screen, main takes full width */
+@media (max-width: 768px) {
+    .main {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .content {
+        padding: 15px;
+        margin-top: 75px;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    /* Stack Bootstrap rows properly on small screens */
+    .row.g-2 > [class*="col-"],
+    .row.g-3 > [class*="col-"],
+    .row.g-4 > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Make tables horizontally scrollable */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Sidebar collapsed doesn't affect layout on mobile */
+    .sidebar.collapsed + .main,
+    #sidebar-container.collapsed + .main {
+        margin-left: 0 !important;
+    }
+}
+
+/* Small Mobile (≤ 480px) */
+@media (max-width: 480px) {
+    .content {
+        padding: 10px;
+    }
+}

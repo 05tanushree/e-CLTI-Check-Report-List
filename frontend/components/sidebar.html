@@ -1,0 +1,78 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header" style="padding: 15px 20px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.15); height: 110px;">
+    <button id="menu-btn" style="border: none; background: none; font-size: 26px; color: white; cursor: pointer; padding: 0;">
+      <i class="fas fa-layer-group"></i>
+    </button>
+    <!-- Mobile: close (X) button -->
+    <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <ul class="menu">
+    <li class="menu-item">
+      <a href="../pages/dashboard.html">
+        <i class="fas fa-house"></i>
+        <span class="menu-text">Dashboard</span>
+      </a>
+    </li>
+
+    <li class="menu-item has-submenu">
+      <div class="menu-link">
+        <div>
+          <i class="fas fa-list-check"></i>
+          <span class="menu-text">CLTI Check List</span>
+        </div>
+
+        <i class="fas fa-chevron-down arrow"></i>
+      </div>
+
+      <ul class="submenu">
+        <li onclick="location.href = '../pages/checkpoint.html'">
+          Check Point
+        </li>
+
+        <li id="checkpoint-report-item" onclick="location.href = '../pages/checkpoint-report.html'">
+          Checkpoint Report
+        </li>
+
+        <li id="exception-report-item" onclick="location.href = '../pages/exception-report.html'">
+          Exception Report
+        </li>
+
+        <li id="exception-assign-item" onclick="location.href = '../pages/exception-assignment.html'">
+          Exception Assign
+        </li>
+      </ul>
+    </li>
+
+    <li class="menu-item has-submenu" id="master-menu">
+      <div class="menu-link">
+        <div>
+          <i class="fas fa-database"></i>
+
+          <span class="menu-text">Master</span>
+        </div>
+
+        <i class="fas fa-chevron-down arrow"></i>
+      </div>
+
+      <ul class="submenu">
+        <li onclick="location.href = '../pages/equipment-master.html'">
+          Equipment Master
+        </li>
+
+        <li onclick="location.href = '../pages/checkpoint-master.html'">
+          Checkpoint Master
+        </li>
+
+        <li onclick="location.href = '../pages/user-master.html'">
+          User Master
+        </li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+<!-- Mobile overlay backdrop -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>

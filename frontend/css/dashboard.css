@@ -1,0 +1,260 @@
+/* ==========================================================================
+   KPI Layout & Card Gradients
+   ========================================================================== */
+.dashboard-title {
+    color: #3f2b96;
+    font-family: 'Outfit', sans-serif;
+}
+
+.kpi-card {
+    border-radius: 16px;
+    color: #ffffff;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Gradients for KPI Metrics */
+.kpi-blue {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.kpi-orange {
+    background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+}
+
+.kpi-green {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.kpi-teal {
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+}
+
+.kpi-lime {
+    background: linear-gradient(135deg, #74b816 0%, #a9e34b 100%);
+}
+
+.kpi-rose {
+    background: linear-gradient(135deg, #e11d48 0%, #fda4af 100%);
+}
+
+.kpi-cyan {
+    background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+}
+
+/* Card Body Elements */
+.kpi-body {
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 115px;
+}
+
+.kpi-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.kpi-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 6px;
+    margin-bottom: 0;
+    letter-spacing: -0.5px;
+}
+
+.kpi-icon {
+    font-size: 42px;
+    opacity: 0.22;
+    transition: all 0.3s ease;
+}
+
+.kpi-card:hover .kpi-icon {
+    opacity: 0.38;
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* Card Footer links */
+.kpi-footer {
+    background: rgba(0, 0, 0, 0.12);
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.kpi-card:hover .kpi-footer {
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff !important;
+}
+
+/* Active Highlight Outline */
+.kpi-card.active-kpi {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(63, 43, 150, 0.45), 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   Details Section
+   ========================================================================== */
+#details-section {
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 35px;
+    margin-bottom: 60px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    animation: slideUpFade 0.4s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#details-title {
+    color: #0f172a;
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+}
+
+/* Search input style */
+#details-search {
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 13.5px;
+    padding: 6px 12px;
+}
+
+#details-search:focus {
+    border-color: #3f2b96;
+    box-shadow: 0 0 0 3px rgba(63, 43, 150, 0.15);
+}
+
+/* Table Style customisations */
+.table thead th {
+    background-color: #3f2b96 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border: none;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(63, 43, 150, 0.02);
+}
+
+/* Thumbnail images */
+.thumbnail {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease-in-out;
+}
+
+.thumbnail:hover {
+    transform: scale(1.12);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Badges for status and results */
+.badge-pending {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #dc2626 !important;
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    padding: 6px 10px;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-closed {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #059669 !important;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    padding: 6px 10px;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-pass {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #059669 !important;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    padding: 4px 8px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-fail {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #dc2626 !important;
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    padding: 4px 8px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Loading Overlay */
+.loading-spinner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}

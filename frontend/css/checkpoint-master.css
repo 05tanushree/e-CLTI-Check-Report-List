@@ -1,0 +1,250 @@
+/* ==========================================================
+   Checkpoint Master
+   ========================================================== */
+
+/*-----------------------------------------------------------
+  Page
+-----------------------------------------------------------*/
+
+.content h2 {
+  font-size: 30px;
+
+  font-weight: 600;
+
+  color: #222;
+
+  margin-bottom: 20px;
+}
+
+/*-----------------------------------------------------------
+  Cards
+-----------------------------------------------------------*/
+
+.checkpoint-card {
+  border: 1px solid #d9d9d9;
+
+  border-radius: 8px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.checkpoint-card .card-body {
+  padding: 22px;
+}
+
+/*-----------------------------------------------------------
+  Labels
+-----------------------------------------------------------*/
+
+.checkpoint-card .form-label {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #444;
+}
+
+/*-----------------------------------------------------------
+  Inspection Method
+-----------------------------------------------------------*/
+
+.inspection-method-group {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 18px;
+
+  min-height: 38px;
+}
+
+.inspection-method-group .form-check {
+  margin: 0;
+}
+
+.inspection-method-group label {
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+.inspection-method-group input {
+  cursor: pointer;
+}
+
+/*-----------------------------------------------------------
+  Ideal Condition
+-----------------------------------------------------------*/
+
+.condition-group {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 38px;
+}
+
+.condition-group .form-check {
+  margin-bottom: 0;
+}
+
+.condition-group label {
+  cursor: pointer;
+}
+
+/*-----------------------------------------------------------
+  Range Fields
+-----------------------------------------------------------*/
+
+#conditionFields {
+  transition: 0.3s;
+}
+
+/*-----------------------------------------------------------
+  Buttons
+-----------------------------------------------------------*/
+
+.form-actions {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+/*-----------------------------------------------------------
+  Search Card
+-----------------------------------------------------------*/
+
+.search-card {
+  margin-top: 22px;
+}
+
+.search-card .card-body {
+  padding: 15px 20px;
+}
+
+/*-----------------------------------------------------------
+  Table Card
+-----------------------------------------------------------*/
+
+.table-card {
+  margin-top: 22px;
+
+  overflow: hidden;
+}
+
+.table-card table {
+  margin-bottom: 0;
+}
+
+.table-card thead {
+  background: #3f2b96;
+}
+
+.table-card thead th {
+  background: #3f2b96 !important;
+
+  color: #fff;
+
+  font-size: 13px;
+
+  text-align: center;
+
+  vertical-align: middle;
+}
+
+.table-card tbody td {
+  font-size: 13px;
+
+  vertical-align: middle;
+}
+
+/*-----------------------------------------------------------
+  Observation Column
+-----------------------------------------------------------*/
+
+.table-card tbody td:nth-child(7) {
+  min-width: 220px;
+}
+
+/*-----------------------------------------------------------
+  Observation Symbols
+-----------------------------------------------------------*/
+
+.inspection-symbol-badge {
+  display: inline-block;
+
+  margin-left: 6px;
+
+  font-size: 16px;
+
+  line-height: 1;
+
+  vertical-align: middle;
+}
+
+/*-----------------------------------------------------------
+  Action Buttons
+-----------------------------------------------------------*/
+
+.edit-btn,
+.delete-btn {
+  width: 34px;
+
+  height: 34px;
+
+  padding: 0;
+
+  border-radius: 4px;
+}
+
+/*-----------------------------------------------------------
+  Hover
+-----------------------------------------------------------*/
+
+.table tbody tr:hover {
+  background: #f3f1ff;
+}
+
+/*-----------------------------------------------------------
+  Responsive
+-----------------------------------------------------------*/
+
+@media (max-width: 992px) {
+  .inspection-method-group {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .condition-group {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .inspection-method-group {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,58 @@
+<header class="topbar">
+  <div
+    class="d-flex align-items-center gap-3 position-absolute start-50 translate-middle-x"
+  >
+    <img
+      src="../assets/logo.jpg"
+      alt="Logo"
+      style="height: 100px; object-fit: contain"
+    />
+    <h2 class="mb-0" style="font-size: 28px; font-weight: 700">e-CLTI</h2>
+  </div>
+
+  <div class="profile dropdown ms-auto">
+    <a
+      class="dropdown-toggle text-decoration-none d-flex align-items-center"
+      href="#"
+      role="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+      id="profile-dropdown-link"
+      style="cursor: pointer; color: #3f2b96; font-size: 18px; gap: 8px"
+    >
+      <i class="fas fa-user-circle" style="font-size: 24px"></i>
+      <span id="nav-username">Admin</span>
+    </a>
+    <ul
+      class="dropdown-menu dropdown-menu-end shadow border-0 mt-2"
+      aria-labelledby="profile-dropdown-link"
+      style="font-size: 14px"
+    >
+      <li>
+        <div class="dropdown-header px-3 py-2">
+          <div
+            class="fw-bold text-dark"
+            id="nav-fullname"
+            style="font-size: 15px"
+          >
+            Admin User
+          </div>
+          <small class="text-muted" id="nav-role" style="font-size: 12px"
+            >Administrator</small
+          >
+        </div>
+      </li>
+      <li><hr class="dropdown-divider my-1" /></li>
+      <li>
+        <a
+          class="dropdown-item text-danger d-flex align-items-center py-2"
+          href="#"
+          id="logout-btn"
+        >
+          <i class="fa-solid fa-right-from-bracket me-2"></i>
+          Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>

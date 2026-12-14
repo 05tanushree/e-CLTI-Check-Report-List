@@ -1,0 +1,67 @@
+/* Exception Report */
+.content h2 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.checkpoint-card {
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+.table-responsive {
+  max-height: 70vh;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.table thead {
+  background: #3f2b96;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.table thead th {
+  background: #3f2b96 !important;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table tbody td {
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.thumbnail {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+}
+
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1060;
+}

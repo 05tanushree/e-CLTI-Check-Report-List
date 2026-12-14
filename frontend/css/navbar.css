@@ -1,0 +1,125 @@
+.topbar{
+
+    position:fixed;
+
+    top:0;
+
+    left:250px;
+
+    right:0;
+
+    height:110px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 25px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    z-index:999;
+
+    overflow:visible;
+
+}
+
+.sidebar.collapsed~.main .topbar,
+#sidebar-container.collapsed~.main .topbar{
+
+    left:80px;
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:22px;
+
+    color:#3f2b96;
+
+}
+
+.topbar h2{
+
+    color:#3f2b96;
+
+}
+
+/* =============================================
+   MOBILE RESPONSIVE — Navbar / Topbar
+   ============================================= */
+
+/* Mobile hamburger button in navbar (hidden on desktop) */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #3f2b96;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        left: 0 !important;
+        height: 70px !important;
+        padding: 0 15px;
+    }
+
+    /* Show the mobile hamburger */
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Shrink and reposition the centered logo+title */
+    .topbar .position-absolute {
+        position: static !important;
+        transform: none !important;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .topbar img {
+        height: 48px !important;
+    }
+
+    .topbar h2 {
+        font-size: 15px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 160px;
+    }
+
+    /* Keep profile on the right */
+    .profile.ms-auto {
+        margin-left: auto !important;
+    }
+
+    /* Hide username text on very small screens, show only icon */
+    .profile #nav-username {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar h2 {
+        font-size: 13px !important;
+        max-width: 120px;
+    }
+}

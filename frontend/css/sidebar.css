@@ -1,0 +1,222 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 250px;
+  height: 100vh;
+
+  background: #3f2b96;
+
+  color: white;
+
+  transition: 0.3s;
+
+  overflow-y: auto;
+
+  z-index: 1000;
+}
+
+.logo {
+  height: 70px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 26px;
+
+  font-weight: bold;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo i {
+  margin-right: 10px;
+}
+
+.menu {
+  list-style: none;
+
+  padding: 20px 0;
+}
+
+.menu-item {
+  margin: 5px 0;
+}
+
+.menu-item a,
+.menu-link {
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding: 15px 20px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.menu-item > a {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.menu-link {
+  justify-content: space-between;
+}
+
+.menu-item a:hover,
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.menu-item i {
+  width: 25px;
+}
+
+.menu-link div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.submenu {
+  display: none;
+
+  list-style: none;
+
+  background: #34247d;
+}
+
+.submenu li {
+  padding: 12px 55px;
+
+  cursor: pointer;
+}
+
+.submenu li:hover {
+  background: #2d1d6d;
+}
+
+.has-submenu.open .submenu {
+  display: block;
+}
+
+.arrow {
+  transition: 0.3s;
+}
+
+.has-submenu.open .arrow {
+  transform: rotate(180deg);
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .arrow {
+  display: none;
+}
+
+.sidebar.collapsed .submenu {
+  display: none !important;
+}
+
+.sidebar.collapsed .menu-link,
+.sidebar.collapsed a {
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-header {
+  justify-content: center !important;
+}
+
+/* =============================================
+   MOBILE RESPONSIVE — Sidebar
+   ============================================= */
+
+/* Overlay backdrop (hidden by default) */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    /* Sidebar slides off-screen to the left by default */
+    .sidebar {
+        transform: translateX(-100%);
+        z-index: 1050;
+        width: 260px !important;
+        transition: transform 0.3s ease;
+    }
+
+    /* Slide in when mobile-open class is added */
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* Collapsed state has no effect on mobile — always full width when open */
+    .sidebar.collapsed {
+        width: 260px !important;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.collapsed.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* Always show menu text on mobile (never icon-only) */
+    .sidebar.collapsed .menu-text {
+        display: inline !important;
+    }
+
+    .sidebar.collapsed .menu-item > a,
+    .sidebar.collapsed .menu-link {
+        justify-content: flex-start !important;
+        padding: 15px 20px !important;
+    }
+
+    .sidebar.collapsed .menu-item i {
+        width: 25px !important;
+    }
+
+    .sidebar.collapsed .arrow {
+        display: inline !important;
+    }
+
+    /* Close (X) button inside sidebar header */
+    .sidebar-close-btn {
+        display: flex !important;
+    }
+}
+
+/* Hide close button on desktop */
+.sidebar-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto;
+}

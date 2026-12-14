@@ -1,0 +1,293 @@
+/* ===================================================
+   PAGE
+=================================================== */
+
+.page-title h2{
+
+    font-size:20px;
+    font-weight:600;
+    color:#333;
+    margin-bottom:20px;
+
+}
+
+.content{
+
+    padding:20px;
+
+}
+
+/* ===================================================
+   CARD
+=================================================== */
+
+.card{
+
+    border:1px solid #dcdcdc;
+    border-radius:3px;
+    box-shadow:none;
+    margin-bottom:20px;
+
+}
+
+.card-header{
+
+    background:#ffffff;
+    border-bottom:1px solid #ddd;
+    padding:12px 18px;
+
+}
+
+.card-header h5{
+
+    margin:0;
+    font-size:16px;
+    font-weight:600;
+
+}
+
+.card-body{
+
+    padding:18px;
+
+}
+
+/* ===================================================
+   FORM
+=================================================== */
+
+.row{
+
+    --bs-gutter-y:12px;
+
+}
+
+.form-label{
+
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:4px;
+
+}
+
+.form-control,
+.form-select{
+
+    height:34px;
+    font-size:13px;
+    border-radius:2px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#46388f;
+    box-shadow:none;
+
+}
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+
+.btn{
+
+    font-size:13px;
+    min-width:100px;
+    border-radius:3px;
+
+}
+
+.btn-success{
+
+    background:#198754;
+    border:none;
+
+}
+
+.btn-primary{
+
+    background:#46388f;
+    border:none;
+
+}
+
+.btn-secondary{
+
+    border:none;
+
+}
+
+.btn i{
+
+    margin-right:5px;
+
+}
+
+/* ===================================================
+   TABLE
+=================================================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead th{
+
+    background:#46388f;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+
+}
+
+.table tbody td{
+
+    font-size:13px;
+    vertical-align:middle;
+
+}
+
+.table tbody tr:nth-child(even){
+
+    background:#f7f5ff;
+
+}
+
+/* ===================================================
+   PARAMETER INPUT
+=================================================== */
+
+.parameter-input{
+
+    width:120px;
+
+}
+
+.parameter-select{
+
+    width:120px;
+
+}
+
+/* ===================================================
+   REMARK
+=================================================== */
+
+.remark-input{
+
+    min-width:180px;
+
+}
+
+/* ===================================================
+   IMAGE BUTTON
+=================================================== */
+
+.upload-btn{
+
+    width:38px;
+    height:34px;
+    padding:0;
+    border-radius:3px;
+
+}
+
+.upload-btn i{
+
+    margin:0;
+
+}
+
+/* ===================================================
+   LOADING
+=================================================== */
+
+.loading-spinner{
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+
+}
+
+/* ===================================================
+   TOAST
+=================================================== */
+
+.toast{
+
+    min-width:280px;
+
+}
+
+/* ===================================================
+   MOBILE
+=================================================== */
+
+@media(max-width:768px){
+
+    .btn{
+
+        width:100%;
+        margin-bottom:10px;
+
+    }
+
+    .table{
+
+        font-size:12px;
+
+    }
+
+    .parameter-input{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===================================================
+   VOICE INPUT MICROPHONE
+   =================================================== */
+.mic-btn {
+    border-top-right-radius: 2px !important;
+    border-bottom-right-radius: 2px !important;
+    min-width: unset !important;
+    width: 36px;
+    height: 34px;
+    padding: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes mic-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+.mic-active {
+    animation: mic-pulse 1.5s infinite;
+}

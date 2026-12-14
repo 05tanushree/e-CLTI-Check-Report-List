@@ -1,0 +1,128 @@
+.page-title h3{
+    font-weight:700;
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+}
+
+.card-header{
+    background:#4b3f92;
+    color:white;
+    font-weight:600;
+}
+
+.form-control,
+.form-select{
+
+    height:38px;
+    font-size:14px;
+
+}
+
+.input-group-text{
+
+    background:#f8f9fa;
+    width:42px;
+    justify-content:center;
+
+}
+
+.btn-primary{
+
+    background:#0d6efd;
+
+}
+
+.table thead{
+
+    background:#4b3f92;
+    color:white;
+
+}
+
+.table thead th{
+
+    background:#4b3f92 !important;
+    color:white;
+
+}
+
+.table td{
+
+    font-size:14px;
+
+}
+
+.table th{
+
+    font-size:14px;
+
+}
+
+/* =============================================
+   MOBILE RESPONSIVE — User Master
+   ============================================= */
+
+@media (max-width: 992px) {
+    /* Stack left + right panels vertically */
+    .col-lg-4,
+    .col-lg-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Page header stacks */
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px;
+    }
+
+    /* Card header search area wraps */
+    .card-header .d-flex {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .card-header #searchInput {
+        width: 100%;
+    }
+
+    /* Table scrolls horizontally */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table thead th,
+    .table td {
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    /* Action buttons stack */
+    .table td .btn {
+        margin-bottom: 4px;
+    }
+
+    /* Pagination wraps */
+    .d-flex.justify-content-between.align-items-center {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    /* Form save/reset buttons full width */
+    .d-flex.justify-content-end.gap-2 {
+        flex-direction: column;
+    }
+
+    .d-flex.justify-content-end.gap-2 .btn {
+        width: 100%;
+    }
+}

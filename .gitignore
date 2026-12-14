@@ -1,0 +1,50 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Uploaded files and private data
+uploads/
+logs/
+scratch/
+*.bak
+*.zip
+*.7z
